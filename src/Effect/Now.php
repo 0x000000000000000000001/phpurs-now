@@ -1,13 +1,12 @@
 <?php
+declare(strict_types=1);
 
-$now = function () {
-    return round(microtime(true) * 1000);
-};
+function now(): float
+{
+    return \round(\microtime(true) * 1000.0);
+}
 
-$getTimezoneOffset = function () {
-    return -(date('Z') / 60);
-};
-
-$exports['now'] = $now;
-$exports['getTimezoneOffset'] = $getTimezoneOffset;
-return $exports;
+function getTimezoneOffset(): float
+{
+    return -((int) \date('Z') / 60);
+}
